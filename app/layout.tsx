@@ -35,7 +35,7 @@ export default function RootLayout({
       <head>
         {/* GA4 gtag.js Scripts */}
         <Script
-          src={`https://www.googletagmanager.com/gtag/js?id=${GA_MEASUREMENT_ID}`}
+          src={`https://www.googletagmanager.com/gtag/js?id=${process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID}`}
           strategy="afterInteractive"
         />
         <Script id="google-analytics" strategy="afterInteractive">
@@ -43,7 +43,7 @@ export default function RootLayout({
             window.dataLayer = window.dataLayer || [];
             function gtag(){dataLayer.push(arguments);}
             gtag('js', new Date());
-            gtag('config', '${GA_MEASUREMENT_ID}', {
+            gtag('config', '${process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID}', {
               page_path: window.location.pathname,
             });
           `}
@@ -54,7 +54,7 @@ export default function RootLayout({
           {/* Header Navigation */}
           <header className="sticky top-0 z-40 w-full border-b border-zinc-900 bg-zinc-950/80 backdrop-blur-md">
             <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
-              
+
               {/* Logo / Brand */}
               <Link href="/" className="flex items-center gap-3 group">
                 <div className="flex items-center justify-center h-10 w-10 rounded-xl bg-gradient-to-br from-emerald-400 to-teal-500 text-zinc-950 font-black tracking-tighter group-hover:scale-105 transition-transform duration-350 shadow-lg shadow-emerald-500/10">
@@ -84,8 +84,8 @@ export default function RootLayout({
                 <Link href="/courses" className="text-sm font-medium text-zinc-400 hover:text-zinc-100 transition-colors duration-200">
                   AI Modeling
                 </Link>
-                <Link 
-                  href="/enroll" 
+                <Link
+                  href="/enroll"
                   className="text-xs px-4 py-2 rounded-lg bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 hover:bg-emerald-500/20 hover:border-emerald-500/40 transition-all font-bold tracking-wide uppercase"
                 >
                   Enroll Now
